@@ -1,74 +1,55 @@
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '../components/ui/card';
-import { Badge } from '../components/ui/badge';
-import { FileText, Database, BarChart2, Code } from 'lucide-react';
+import { BarChart3, Code2, Database, Search } from "lucide-react";
 
-const Projects = () => {
-  const projects = [
-    {
-      title: "Data Analysis Project",
-      description: "Conducted a comprehensive analysis of data imported using SQL, Python, and web scraping to derive actionable insights.",
-      technologies: ["SQL", "Python", "Web Scraping"],
-      icon: <FileText className="h-10 w-10 text-data-600" />
-    },
-    {
-      title: "Web Development Project",
-      description: "Developed a responsive website for Missing Grade Report System, utilizing HTML, CSS, and JavaScript to enhance user experience and functionality.",
-      technologies: ["HTML", "CSS", "JavaScript"],
-      icon: <Code className="h-10 w-10 text-data-600" />
-    },
-    {
-      title: "Data Visualization Project",
-      description: "Created interactive dashboards using Tableau to visualize data trends for data manipulation techniques, enabling stakeholders to make informed decisions.",
-      technologies: ["Tableau", "Data Manipulation"],
-      icon: <BarChart2 className="h-10 w-10 text-data-600" />
-    },
-    {
-      title: "Database Management System",
-      description: "Developed a database management system for Front-end Grading Report using ReactNative, MySQL focusing on data organization, retrieval, and security measures.",
-      technologies: ["ReactNative", "MySQL"],
-      icon: <Database className="h-10 w-10 text-data-600" />
-    }
-  ];
-  
-  return (
-    <section id="projects" className="section-container bg-slate-50/50">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="section-heading text-center">My Projects</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project, index) => (
-            <Card key={index} className="data-card overflow-hidden group">
-              <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-data-400 to-accent1-500"></div>
-              <CardHeader className="flex flex-row items-start space-y-0 gap-4 pb-2">
-                <div className="p-2 bg-slate-50 rounded-lg">
-                  {project.icon}
-                </div>
-                <div className="space-y-1">
-                  <CardTitle className="text-xl text-slate-800">
-                    {project.title}
-                  </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent className="pt-2">
-                <p className="text-slate-600">
-                  {project.description}
-                </p>
-              </CardContent>
-              <CardFooter>
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech, techIndex) => (
-                    <Badge key={techIndex} variant="secondary">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+const projects = [
+  {
+    number: "01", type: "DATA ANALYSIS", title: "Finding the signal",
+    description: "A data analysis project using SQL, Python, and web scraping to explore a dataset and draw out useful insights.",
+    tools: ["SQL", "Python", "Web scraping"], icon: Search, tone: "project-sand",
+  },
+  {
+    number: "02", type: "WEB DEVELOPMENT", title: "Missing Grade Report System",
+    description: "A responsive reporting website designed to make missing grade information easier to follow and manage.",
+    tools: ["HTML", "CSS", "JavaScript"], icon: Code2, tone: "project-lilac",
+  },
+  {
+    number: "03", type: "DATA VISUALISATION", title: "From rows to relationships",
+    description: "A Tableau dashboard project exploring data trends and presenting findings in a way that supports decisions.",
+    tools: ["Tableau", "Data visualisation"], icon: BarChart3, tone: "project-blue",
+  },
+  {
+    number: "04", type: "DATABASE DESIGN", title: "Front-end Grading Report",
+    description: "A grading report management project built around organising, retrieving, and protecting information.",
+    tools: ["React Native", "MySQL"], icon: Database, tone: "project-peach",
+  },
+];
+
+const Projects = () => (
+  <section id="projects" className="projects-section section-block">
+    <div className="section-wrap">
+      <div className="section-label"><span>03</span> / SELECTED WORK</div>
+      <div className="section-intro projects-intro">
+        <h2>Small steps.<br /><span className="serif-italic">Real questions.</span></h2>
+        <p>Projects that have helped me connect analysis, technology, and the people who use the results.</p>
       </div>
-    </section>
-  );
-};
+      <div className="project-grid">
+        {projects.map(({ number, type, title, description, tools, icon: Icon, tone }) => (
+          <article className={`project-card ${tone}`} key={number}>
+            <div className="project-card-top"><span>{number} / {type}</span></div>
+            <div className="project-art" aria-hidden="true">
+              <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
+              <div className="art-icon"><Icon size={34} strokeWidth={1.35} /></div>
+              <span className="art-cross cross-one">✳</span><span className="art-cross cross-two">✳</span>
+            </div>
+            <div className="project-content">
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <div className="project-tools">{tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Projects;

@@ -1,42 +1,28 @@
+import { BarChart3, Braces, Database } from "lucide-react";
 
-const Skills = () => {
-  const skillCategories = [
-    {
-      category: "Data Analysis",
-      skills: ["Python", "R", "SQL", "Excel", "Tableau", "Power BI"]
-    },
-    {
-      category: "Machine Learning",
-      skills: ["Scikit-learn", "TensorFlow", "PyTorch", "Keras", "NLP", "Computer Vision"]
-    },
-    {
-      category: "Tools & Technologies",
-      skills: ["Git", "Docker", "AWS", "Azure", "Jupyter", "Spark"]
-    }
-  ];
+const groups = [
+  { number: "01", title: "Analysis", icon: BarChart3, items: ["Python", "Excel", "Data visualisation", "Tableau"] },
+  { number: "02", title: "Databases", icon: Database, items: ["SQL", "MySQL", "Data organisation", "Web scraping"] },
+  { number: "03", title: "Development", icon: Braces, items: ["HTML", "CSS", "JavaScript", "React Native"] },
+];
 
-  return (
-    <section id="skills" className="py-16 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Skills & Expertise</h2>
-        
-        <div className="grid md:grid-cols-3 gap-8">
-          {skillCategories.map((category, index) => (
-            <div key={index} className="bg-white rounded-lg shadow-md p-6">
-              <h3 className="text-xl font-semibold text-data-600 mb-4">{category.category}</h3>
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, idx) => (
-                  <span key={idx} className="skill-pill">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
+const Skills = () => (
+  <section id="skills" className="section-wrap section-block skills-section">
+    <div className="section-label"><span>02</span> / MY TOOLKIT</div>
+    <div className="section-intro">
+      <h2>Tools I use<br />to <span className="serif-italic">find the thread.</span></h2>
+      <p>A practical toolkit shaped by coursework, certificates, and project work—always growing with every new question.</p>
+    </div>
+    <div className="skill-grid">
+      {groups.map(({ number, title, icon: Icon, items }) => (
+        <article className="skill-card" key={title}>
+          <div className="skill-card-top"><span>{number}</span><Icon size={21} strokeWidth={1.6} /></div>
+          <h3>{title}</h3>
+          <div className="skill-tags">{items.map((item) => <span key={item}>{item}</span>)}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default Skills;

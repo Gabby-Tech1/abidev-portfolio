@@ -9,7 +9,7 @@ import Footer from "../components/Footer";
 
 const Index = () => {
   return (
-    <div className="bg-background">
+    <div className="page-root">
       <Navbar />
       <Hero />
       <About />
